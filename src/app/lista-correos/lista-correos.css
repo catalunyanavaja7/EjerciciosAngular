@@ -1,0 +1,14 @@
+.correos {
+  background-color: lightgrey;
+  width: 700px;
+
+}
+
+.correo.leido {
+  display: none
+}
+
+.correo.noLeido {
+  background-color: yellow;
+  padding: 3px;
+}

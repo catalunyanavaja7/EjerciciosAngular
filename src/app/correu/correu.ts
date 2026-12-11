@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component} from '@angular/core';
 
 @Component({
   imports: [],
@@ -8,16 +8,22 @@ import { Component } from '@angular/core';
   standalone: true
 })
 export class Correu {
-titulo = "Titulo ejercicios Componentes";
-recuento :number
+  titulo = "Titulo ejercicios Componentes";
+  recuento: number
 
   constructor() {
-  this.recuento = this.contarLetras(this.titulo)
+    this.recuento = this.contarLetras(this.titulo)
 
 
   }
 
-  contarLetras(titulo:string):number {
+  sumarLetras(): void {
+    this.titulo = this.titulo + "a"
+    this.recuento = this.contarLetras(this.titulo)
+
+  }
+
+  contarLetras(titulo: string): number {
     return titulo.length
 
   }

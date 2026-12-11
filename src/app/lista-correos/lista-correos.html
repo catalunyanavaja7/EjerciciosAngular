@@ -3,32 +3,46 @@
 <h2>Lista de correos!</h2>
 <h3>Sin for</h3>
 <div class="correos">
-  <div class="correo" [class.noLeido]="correos[0].leido" [class.leido]="!correos[0].leido">
-    <h4>{{correos[0].titulo}}</h4>
-    <p>{{correos[0].cuerpo}}</p>
-    <p>{{correos[0].emisor}}</p>
-    <p>{{correos[0].destinatario}}</p>
+  <div class="correo" [class.noLeido]="!correos[0].leido" [class.leido]="correos[0].leido">
+    <h4>{{ correos[0].titulo }}</h4>
+    <p>{{ correos[0].cuerpo }}</p>
+    <p>{{ correos[0].emisor }}</p>
+    <p>{{ correos[0].destinatario }}</p>
   </div>
 
   <hr>
 
-  <div class="correo" [class.noLeido]="correos[1].leido" [class.leido]="!correos[1].leido">
-    <h4>{{correos[1].titulo}}</h4>
-    <p>{{correos[1].cuerpo}}</p>
-    <p>{{correos[1].emisor}}</p>
-    <p>{{correos[1].destinatario}}</p>
+  <div class="correo" [class.noLeido]="!correos[1].leido" [class.leido]="correos[1].leido">
+    <h4>{{ correos[1].titulo }}</h4>
+    <p>{{ correos[1].cuerpo }}</p>
+    <p>{{ correos[1].emisor }}</p>
+    <p>{{ correos[1].destinatario }}</p>
   </div>
+
+  <hr>
+
+  <div class="correo" [class.noLeido]="!correos[2].leido" [class.leido]="correos[2].leido">
+    <h4>{{ correos[2].titulo }}</h4>
+    <p>{{ correos[2].cuerpo }}</p>
+    <p>{{ correos[2].emisor }}</p>
+    <p>{{ correos[2].destinatario }}</p>
+  </div>
+
 </div>
+
+
+
+
 
 <h3>Con for</h3>
 
 <div class="correos">
   @for (correo of correos; track correo.titulo) {
-    <div class="correo" [class.noLeido]="correo.leido" [class.leido]="!correo.leido">
-      <h4>{{correo.titulo}}</h4>
-      <p>{{correo.cuerpo}}</p>
-      <p>{{correo.emisor}}</p>
-      <p>{{correo.destinatario}}</p>
+    <div class="correo" [class.noLeido]="!correo.leido" [class.leido]="correo.leido">
+      <h4>{{ correo.titulo }}</h4>
+      <p>{{ correo.cuerpo }}</p>
+      <p>{{ correo.emisor }}</p>
+      <p>{{ correo.destinatario }}</p>
     </div>
 
     @if (!$last) {
@@ -38,3 +52,7 @@
 
 </div>
 
+<h3>Recuento de correos: </h3>
+
+<p>Correos leidos: {{ correoLeido }}</p>
+<p>Correos no leidos: {{ correoNoLeido }}</p>
